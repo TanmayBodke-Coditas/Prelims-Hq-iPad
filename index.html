@@ -13,11 +13,23 @@
   <link rel="icon" href="icons/icon-192.png" />
   <title>PRELIMS HQ</title>
   <style>#boot{color:#6b6f76;place-items:center;font:15px system-ui;display:grid;position:fixed;inset:0}</style>
-  <script type="module" crossorigin src="./assets/index-fNwbhnNO.js"></script>
+  <script type="module" crossorigin src="./assets/index-DYav24X1.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-CMRPH3tr.css">
 </head>
 <body>
   <div id="boot">Opening PRELIMS HQ…</div>
   <div id="root"></div>
+  <script>
+    // Classic script: runs even on browsers that cannot load the app, and reports why.
+    (function () {
+      function show(msg) {
+        var b = document.getElementById('boot'); if (!b || window.__phqStarted) return;
+        b.innerHTML = '<div style="max-width:560px;padding:24px;line-height:1.5"><h3 style="margin:0 0 8px">PRELIMS HQ could not start</h3><p>' + String(msg).replace(/</g, '&lt;') + '</p><p style="color:#6b6f76;font-size:13px">Browser: ' + navigator.userAgent.replace(/</g, '&lt;') + '</p><p style="color:#6b6f76;font-size:13px">Needs iPadOS / iOS 16.4 or newer in Safari. Nothing has been deleted.</p></div>';
+      }
+      window.addEventListener('error', function (e) { show((e.message || 'Script error') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '')); }, true);
+      window.addEventListener('unhandledrejection', function (e) { show(e.reason && e.reason.message ? e.reason.message : e.reason); });
+      setTimeout(function () { if (!window.__phqStarted) show('The app did not finish loading within 25 seconds. Check the internet connection for this first visit, then reload the page.'); }, 25000);
+    })();
+  </script>
 </body>
 </html>
